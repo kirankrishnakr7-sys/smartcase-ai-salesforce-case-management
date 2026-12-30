@@ -1,10 +1,5 @@
 public with sharing class SmartCaseResponseParser {
 
-    public class Request {
-        @InvocableVariable(required=true)
-        public String responseJson;
-    }
-
     public class Result {
         @InvocableVariable public String caseSummary;
         @InvocableVariable public String issueCategory;
@@ -23,16 +18,16 @@ public with sharing class SmartCaseResponseParser {
     }
 
     @InvocableMethod(label='Parse SmartCase AI Response')
-    public static List<Result> parseResponse(List<Request> requests) {
+    public static List<Result> parseResponse(List<String> responseJson) {
 
         List<Result> results = new List<Result>();
 
-        if (requests == null || requests.isEmpty()) {
+        if (responseJson == null || responseJson.isEmpty()) {
             return results;
         }
 
-        for (Request request : requests) {
-            if (request == null || String.isBlank(request.responseJson)) {
+        for (String jsonResponse : responseJson) {
+            if (String.isBlank(jsonResponse)) {
                 results.add(new Result());
                 continue;
             }
@@ -41,7 +36,7 @@ public with sharing class SmartCaseResponseParser {
 
             Map<String, Object> data =
                 (Map<String, Object>) JSON.deserializeUntyped(
-                    request.responseJson
+                    jsonResponse
                 );
 
             result.caseSummary = (String)data.get('CaseSummary');
