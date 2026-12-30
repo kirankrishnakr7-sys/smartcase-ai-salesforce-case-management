@@ -1,6 +1,6 @@
 # SmartCase AI – Salesforce Case Management
 
-A Salesforce Service Cloud proof of concept that analyzes Cases with Prompt Builder, retrieves published Knowledge and closed Case resolutions, drafts customer responses, and processes incoming customer replies. It also includes an LWC email composer that sends through the Gmail API using a Salesforce Named Credential.
+A Salesforce proof of concept that analyzes Cases with Prompt Builder, retrieves published Knowledge and closed Case resolutions, drafts customer responses, and processes incoming customer replies. It also includes an LWC email composer that sends through the Gmail API using a Salesforce Named Credential.
 
 ## Included
 
@@ -38,5 +38,3 @@ If the manifest deployment fails because a feature-specific metadata type is uns
 - This is a proof of concept, not a production-ready managed package.
 - Gmail API sends use MIME headers and Salesforce Case threading identifiers; Gmail API `threadId` continuity is not explicitly supplied by the current implementation.
 - The reply-processing Flow marks the Case for review; human resolution/closure remains a business-user action.
-- The Knowledge search test covers blank-input behavior; a full Knowledge article test requires a published Knowledge test fixture in an org with Knowledge enabled.
-- Apex and Jest tests have been authored but have not been executed in this environment. Run them in the target Salesforce org/project before treating the build as validated.
