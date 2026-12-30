@@ -23,7 +23,6 @@
   <types><members>SmartCase_AI_Case_Analysis</members><members>SmartCase_Customer_Reply_Processing</members><name>Flow</name></types>
   <types><members>SmartCase_AI_Case_Analysis</members><members>SmartCase_Customer_Reply_Processing</members><name>FlowDefinition</name></types>
   <types><members>SmartCase_AI_Analysis</members><members>SmartCase_Customer_Reply_Analysis</members><name>GenAiPromptTemplate</name></types>
-  <types><members>SmartCaseAIResponse</members><members>SmartCaseReplyResponse</members><name>LightningTypeBundle</name></types>
   <types><members>Google_Gmail_OAuth</members><name>ExternalAuthIdentityProvider</name></types>
   <types><members>Google_Gmail_External_Credential</members><name>ExternalCredential</name></types>
   <types><members>Google_Gmail_API</members><name>NamedCredential</name></types>
