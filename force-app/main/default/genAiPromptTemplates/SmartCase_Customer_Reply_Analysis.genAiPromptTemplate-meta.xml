@@ -51,7 +51,6 @@
             <required>false</required>
         </inputs>
         <isCitationEnabled>false</isCitationEnabled>
-        <outputSchema>SmartCaseReplyResponse</outputSchema>
         <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
         <responseFormat>JSON</responseFormat>
         <status>Published</status>
