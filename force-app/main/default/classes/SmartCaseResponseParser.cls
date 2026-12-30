@@ -1,5 +1,10 @@
 public with sharing class SmartCaseResponseParser {
 
+    public class Request {
+        @InvocableVariable(required=true)
+        public String responseJson;
+    }
+
     public class Result {
         @InvocableVariable public String caseSummary;
         @InvocableVariable public String issueCategory;
@@ -18,27 +23,23 @@ public with sharing class SmartCaseResponseParser {
     }
 
     @InvocableMethod(label='Parse SmartCase AI Response')
-    public static List<Result> parseResponse(List<String> responseJson) {
-
+    public static List<Result> parseResponse(List<Request> requests) {
         List<Result> results = new List<Result>();
 
-        if (responseJson == null || responseJson.isEmpty()) {
+        if (requests == null || requests.isEmpty()) {
             return results;
         }
 
-        for (String jsonResponse : responseJson) {
-            if (String.isBlank(jsonResponse)) {
+        for (Request request : requests) {
+            if (request == null || String.isBlank(request.responseJson)) {
                 results.add(new Result());
                 continue;
             }
 
-            Result result = new Result();
-
             Map<String, Object> data =
-                (Map<String, Object>) JSON.deserializeUntyped(
-                    jsonResponse
-                );
+                (Map<String, Object>) JSON.deserializeUntyped(request.responseJson);
 
+            Result result = new Result();
             result.caseSummary = (String)data.get('CaseSummary');
             result.issueCategory = (String)data.get('IssueCategory');
             result.customerIntent = (String)data.get('CustomerIntent');
@@ -46,17 +47,18 @@ public with sharing class SmartCaseResponseParser {
             result.keywords = (String)data.get('Keywords');
             result.criticalIncident = (Boolean)data.get('CriticalIncident');
             result.recommendedPriority = (String)data.get('RecommendedPriority');
+
             Object confidenceValue = data.get('AIConfidence');
             result.aiConfidence = confidenceValue == null
                 ? null
                 : Integer.valueOf(String.valueOf(confidenceValue));
+
             result.knowledgeMatches = (String)data.get('KnowledgeMatches');
             result.historicalCaseMatches = (String)data.get('HistoricalCaseMatches');
             result.recommendedAction = (String)data.get('RecommendedAction');
             result.humanReviewRequired = (Boolean)data.get('HumanReviewRequired');
             result.emailSubject = (String)data.get('EmailSubject');
             result.emailBody = (String)data.get('EmailBody');
-
             results.add(result);
         }
 
