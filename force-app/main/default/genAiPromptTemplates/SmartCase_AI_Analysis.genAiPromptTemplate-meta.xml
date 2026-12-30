@@ -193,7 +193,6 @@ EMAIL BODY:
             <required>false</required>
         </inputs>
         <isCitationEnabled>false</isCitationEnabled>
-        <outputSchema>SmartCaseAIResponse</outputSchema>
         <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
         <responseFormat>JSON</responseFormat>
         <status>Published</status>
@@ -307,7 +306,6 @@ EMAIL BODY:
             <required>true</required>
         </inputs>
         <isCitationEnabled>false</isCitationEnabled>
-        <outputSchema>SmartCaseAIResponse</outputSchema>
         <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
         <responseFormat>JSON</responseFormat>
         <status>Published</status>
@@ -421,7 +419,6 @@ EMAIL BODY:
             <required>false</required>
         </inputs>
         <isCitationEnabled>false</isCitationEnabled>
-        <outputSchema>SmartCaseAIResponse</outputSchema>
         <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
         <responseFormat>JSON</responseFormat>
         <status>Published</status>
