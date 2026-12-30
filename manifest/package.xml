@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types>
+    <members>SmartCaseEmailComposerController</members>
+    <members>SmartCaseEmailComposerControllerTest</members>
+    <members>SmartCaseHistoricalSearch</members>
+    <members>SmartCaseHistoricalSearchTest</members>
+    <members>SmartCaseKnowledgeSearch</members>
+    <members>SmartCaseKnowledgeSearchTest</members>
+    <members>SmartCaseReplyResponseParser</members>
+    <members>SmartCaseReplyResponseParserTest</members>
+    <members>SmartCaseResponseParser</members>
+    <members>SmartCaseResponseParserTest</members>
+    <name>ApexClass</name>
+  </types>
+  <types>
+    <members>Case_AI_Analysis__c</members>
+    <name>CustomObject</name>
+  </types>
+  <types>
+    <members>Case.AI_Confidence__c</members><members>Case.AI_Draft_Status__c</members><members>Case.AI_Human_Review_Required__c</members><members>Case.AI_Keywords__c</members><members>Case.AI_Processing_Status__c</members><members>Case.Critical_Incident__c</members><members>Case.Customer_Intent__c</members><members>Case.Customer_Matching_Status__c</members><members>Case.Customer_Sentiment__c</members><members>Case.Escalation_Required__c</members><members>Case.Issue_Category__c</members><members>Case.Knowledge_Match_Count__c</members><members>Case.Resolution__c</members><members>Knowledge__kav.Issue_Category__c</members><members>Knowledge__kav.Keywords__c</members><members>Knowledge__kav.Resolution_Steps__c</members><name>CustomField</name></types>
+  <types><members>smartCaseEmailComposer</members><name>LightningComponentBundle</name></types>
+  <types><members>SmartCase_AI_Case_Analysis</members><members>SmartCase_Customer_Reply_Processing</members><name>Flow</name></types>
+  <types><members>SmartCase_AI_Case_Analysis</members><members>SmartCase_Customer_Reply_Processing</members><name>FlowDefinition</name></types>
+  <types><members>SmartCase_AI_Analysis</members><members>SmartCase_Customer_Reply_Analysis</members><name>GenAiPromptTemplate</name></types>
+  <types><members>SmartCaseAIResponse</members><members>SmartCaseReplyResponse</members><name>LightningTypeBundle</name></types>
+  <types><members>Google_Gmail_OAuth</members><name>ExternalAuthIdentityProvider</name></types>
+  <types><members>Google_Gmail_External_Credential</members><name>ExternalCredential</name></types>
+  <types><members>Google_Gmail_API</members><name>NamedCredential</name></types>
+  <types><members>SmartCase_Gmail_Integration</members><name>PermissionSet</name></types>
+  <version>66.0</version>
+</Package>

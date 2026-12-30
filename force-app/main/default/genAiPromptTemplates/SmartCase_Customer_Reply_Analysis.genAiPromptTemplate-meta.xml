@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_1</activeVersionIdentifier>
+    <description>Classifies incoming customer replies for SmartCase AI</description>
+    <developerName>SmartCase_Customer_Reply_Analysis</developerName>
+    <masterLabel>SmartCase Customer Reply Analysis</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are an AI customer support analyst for SmartCase AI.
+​Analyze the customer&apos;s latest email reply in the context of the Salesforce Case.
+​**Case Information:**
+{{RecordSnapshot.CaseRecord.snapshot}}
+​**Latest Customer Reply:**
+{{Input.CustomerReply}}
+​Classify the customer&apos;s reply into exactly one of these categories:
+​- Resolved – Customer explicitly confirms the issue is fixed.
+​- Unresolved – Customer says the issue continues or the proposed solution failed.
+​- Additional Information Provided – Customer provides requested details, screenshots descriptions, transaction references, or other useful information.
+​- Unclear – The reply does not provide enough information to determine the outcome.
+​Return the following information:
+​- ReplyClassification
+​- ReplySummary
+​- CustomerSentiment (Positive, Neutral, Negative)
+​- IssueResolved (true only when the customer explicitly confirms resolution)
+​- AdditionalInformation
+​- RecommendedAction
+​- HumanReviewRequired
+​**Important rules:**
+​- Never assume an issue is resolved just because the customer says thank you.
+​- Never mark an issue resolved without explicit customer confirmation.
+​- If the customer reports continued failure, classify it as Unresolved.
+​- If the reply contains new technical or transaction details, capture them accurately.
+​- If the message is ambiguous, classify it as Unclear.
+​- Do not invent technical solutions or customer statements.
+​- Recommend human review when the reply indicates a critical incident, security concern, data loss, or requires investigation.
+​Return only valid structured JSON.
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>CaseRecord</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>CaseRecord</masterLabel>
+            <referenceName>Input.CaseRecord</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>CustomerReply</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>CustomerReply</masterLabel>
+            <referenceName>Input.CustomerReply</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <outputSchema>SmartCaseReplyResponse</outputSchema>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <responseFormat>JSON</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.CaseRecord.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.CaseRecord</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

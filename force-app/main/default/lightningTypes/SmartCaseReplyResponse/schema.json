@@ -1,0 +1,36 @@
+{
+  "title" : "SmartCase_Reply_Response",
+  "lightning:type" : "lightning__objectType",
+  "properties" : {
+    "ReplyClassification" : {
+      "title" : "ReplyClassification",
+      "lightning:type" : "lightning__textType"
+    },
+    "ReplySummary" : {
+      "title" : "ReplySummary",
+      "lightning:type" : "lightning__textType"
+    },
+    "CustomerSentiment" : {
+      "title" : "CustomerSentiment",
+      "lightning:type" : "lightning__textType"
+    },
+    "IssueResolved" : {
+      "title" : "IssueResolved",
+      "lightning:type" : "lightning__booleanType"
+    },
+    "AdditionalInformation" : {
+      "title" : "AdditionalInformation",
+      "lightning:type" : "lightning__textType"
+    },
+    "RecommendedAction" : {
+      "title" : "RecommendedAction",
+      "lightning:type" : "lightning__textType"
+    },
+    "HumanReviewRequired" : {
+      "title" : "HumanReviewRequired",
+      "lightning:type" : "lightning__booleanType"
+    }
+  },
+  "required" : [ ],
+  "description" : "Structured response for customer email analysis"
+}

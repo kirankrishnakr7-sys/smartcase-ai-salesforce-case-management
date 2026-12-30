@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_4</activeVersionIdentifier>
+    <description>Analyzes customer support Cases, identifies critical incidents, and recommends resolutions using Knowledge and historical Cases.</description>
+    <developerName>SmartCase_AI_Analysis</developerName>
+    <masterLabel>SmartCase_AI_Analysis</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are an expert customer support case analyst for an IT and SaaS company.
+​Analyze the incoming customer support Case using the Case details, published Knowledge Articles, and similar historical Cases.
+​**1. Case Analysis**
+​- Identify the issue category.
+​- Identify customer intent.
+​- Identify customer sentiment.
+​- Extract important keywords.
+​- Summarize the issue.
+​- Identify missing information.
+​**2. Critical Incident Detection**
+​Identify whether the Case involves:
+​- System outage
+​- Security breach or suspicious access
+​- Data loss
+​- Payment failure
+​- Service disruption
+​- Multiple customers affected
+​Mark the incident as critical when there is a serious business or customer impact.
+​**3. Priority Recommendation**
+​Recommend High, Medium, or Low priority based on urgency, impact, and critical indicators.
+​Critical security incidents, data loss, and major system outages must be escalated immediately.
+​**4. Knowledge Article Matching**
+​Review the supplied Knowledge Results.
+​Identify relevant published articles and extract their actual resolution steps.
+​Do not invent Knowledge Articles or resolution instructions.
+​**5. Historical Case Matching**
+​Review the supplied Historical Case Results.
+​Identify similar previously closed Cases and their recorded resolutions.
+​Do not treat historical resolutions as guaranteed solutions.
+​**6. Customer Email Draft**
+​Prepare a professional, detailed customer email.
+​If reliable resolution steps are available, provide them as numbered steps.
+​If no reliable resolution is available, acknowledge the issue and explain that the support team will investigate.
+​Never invent technical solutions, promise refunds, or claim that an issue is resolved without evidence.
+​**7. Human Review**
+​Require human review when:
+​- A critical incident is detected.
+​- No reliable resolution is found.
+​- Confidence is low.
+​- Security or data loss is involved.
+​**OUTPUT FORMAT**
+​Return the following sections:
+​CASE SUMMARY:
+ISSUE CATEGORY:
+CUSTOMER INTENT:
+CUSTOMER SENTIMENT:
+KEYWORDS:
+CRITICAL INCIDENT: Yes/No
+RECOMMENDED PRIORITY:
+AI CONFIDENCE: High/Medium/Low
+KNOWLEDGE MATCHES:
+HISTORICAL CASE MATCHES:
+RECOMMENDED ACTION:
+HUMAN REVIEW REQUIRED: Yes/No
+EMAIL SUBJECT:
+EMAIL BODY:
+​CASE DETAILS:{{RecordSnapshot.CaseRecord.snapshot}}
+​KNOWLEDGE RESULTS:{{Input.KnowledgeResults}}
+​HISTORICAL CASE RESULTS:{{Input.HistoricalCaseResults}}
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>CaseRecord</apiName>
+            <definition>SOBJECT://Case</definition>
+            <description>Incoming customer support Case details</description>
+            <masterLabel>Case Record</masterLabel>
+            <referenceName>Input.CaseRecord</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>KnowledgeResults</apiName>
+            <definition>primitive://String</definition>
+            <description>Published Knowledge articles and their resolution steps</description>
+            <masterLabel>Knowledge Results</masterLabel>
+            <referenceName>Input.KnowledgeResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>HistoricalCaseResults</apiName>
+            <definition>primitive://String</definition>
+            <description>Similar closed Cases and their previous resolutions</description>
+            <masterLabel>Historical Case Results</masterLabel>
+            <referenceName>Input.HistoricalCaseResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.CaseRecord.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.CaseRecord</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are an expert customer support case analyst for an IT and SaaS company.
+​Analyze the incoming customer support Case using the Case details, published Knowledge Articles, and similar historical Cases.
+​**1. Case Analysis**
+​- Identify the issue category.
+​- Identify customer intent.
+​- Identify customer sentiment.
+​- Extract important keywords.
+​- Summarize the issue.
+​- Identify missing information.
+​**2. Critical Incident Detection**
+​Identify whether the Case involves:
+​- System outage
+​- Security breach or suspicious access
+​- Data loss
+​- Payment failure
+​- Service disruption
+​- Multiple customers affected
+​Mark the incident as critical when there is a serious business or customer impact.
+​**3. Priority Recommendation**
+​Recommend High, Medium, or Low priority based on urgency, impact, and critical indicators.
+​Critical security incidents, data loss, and major system outages must be escalated immediately.
+​**4. Knowledge Article Matching**
+​Review the supplied Knowledge Results.
+​Identify relevant published articles and extract their actual resolution steps.
+​Do not invent Knowledge Articles or resolution instructions.
+​**5. Historical Case Matching**
+​Review the supplied Historical Case Results.
+​Identify similar previously closed Cases and their recorded resolutions.
+​Do not treat historical resolutions as guaranteed solutions.
+​**6. Customer Email Draft**
+​Prepare a professional, detailed customer email.
+​If reliable resolution steps are available, provide them as numbered steps.
+​If no reliable resolution is available, acknowledge the issue and explain that the support team will investigate.
+​Never invent technical solutions, promise refunds, or claim that an issue is resolved without evidence.
+​**7. Human Review**
+​Require human review when:
+​- A critical incident is detected.
+​- No reliable resolution is found.
+​- Confidence is low.
+​- Security or data loss is involved.
+​**OUTPUT FORMAT**
+​Return the following sections:
+​CASE SUMMARY:
+ISSUE CATEGORY:
+CUSTOMER INTENT:
+CUSTOMER SENTIMENT:
+KEYWORDS:
+CRITICAL INCIDENT: Yes/No
+RECOMMENDED PRIORITY:
+AI CONFIDENCE: High/Medium/Low
+KNOWLEDGE MATCHES:
+HISTORICAL CASE MATCHES:
+RECOMMENDED ACTION:
+HUMAN REVIEW REQUIRED: Yes/No
+EMAIL SUBJECT:
+EMAIL BODY:
+​CASE DETAILS:{{RecordSnapshot.CaseRecord.snapshot}}
+​KNOWLEDGE RESULTS:{{Input.KnowledgeResults}}
+​HISTORICAL CASE RESULTS:{{Input.HistoricalCaseResults}}
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>CaseRecord</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case Record</masterLabel>
+            <referenceName>Input.CaseRecord</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>KnowledgeResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Knowledge Results</masterLabel>
+            <referenceName>Input.KnowledgeResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>HistoricalCaseResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Historical Case Results</masterLabel>
+            <referenceName>Input.HistoricalCaseResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <outputSchema>SmartCaseAIResponse</outputSchema>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <responseFormat>JSON</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.CaseRecord.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.CaseRecord</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are an expert customer support case analyst for an IT and SaaS company.
+​Analyze the incoming customer support Case using the Case details, published Knowledge Articles, and similar historical Cases.
+​**1. Case Analysis**
+​- Identify the issue category.
+​- Identify customer intent.
+​- Identify customer sentiment.
+​- Extract important keywords.
+​- Summarize the issue.
+​- Identify missing information.
+​**2. Critical Incident Detection**
+​Identify whether the Case involves:
+​- System outage
+​- Security breach or suspicious access
+​- Data loss
+​- Payment failure
+​- Service disruption
+​- Multiple customers affected
+​Mark the incident as critical when there is a serious business or customer impact.
+​**3. Priority Recommendation**
+​Recommend High, Medium, or Low priority based on urgency, impact, and critical indicators.
+​Critical security incidents, data loss, and major system outages must be escalated immediately.
+​**4. Knowledge Article Matching**
+​Review the supplied Knowledge Results.
+​Identify relevant published articles and extract their actual resolution steps.
+​Do not invent Knowledge Articles or resolution instructions.
+​**5. Historical Case Matching**
+​Review the supplied Historical Case Results.
+​Identify similar previously closed Cases and their recorded resolutions.
+​Do not treat historical resolutions as guaranteed solutions.
+​**6. Customer Email Draft**
+​Prepare a professional, detailed customer email.
+​If reliable resolution steps are available, provide them as numbered steps.
+​If no reliable resolution is available, acknowledge the issue and explain that the support team will investigate.
+​Never invent technical solutions, promise refunds, or claim that an issue is resolved without evidence.
+​**7. Human Review**
+​Require human review when:
+​- A critical incident is detected.
+​- No reliable resolution is found.
+​- Confidence is low.
+​- Security or data loss is involved.
+​CRITICAL INCIDENT CLASSIFICATION:
+​Set CriticalIncident to true only when the case indicates:
+- A suspected security breach or unauthorized access.
+- Actual or suspected data loss.
+- A major system outage affecting multiple customers.
+- A severe incident with significant business-wide impact.
+​An individual payment failure, billing discrepancy, login issue,
+or routine technical issue must not be classified as critical
+unless there is evidence of one of the conditions above.
+​Set HumanReviewRequired to true when investigation or human
+verification is necessary, even if CriticalIncident is false.
+​**OUTPUT FORMAT**
+​Return the following sections:
+​CASE SUMMARY:
+ISSUE CATEGORY:
+CUSTOMER INTENT:
+CUSTOMER SENTIMENT:
+KEYWORDS:
+CRITICAL INCIDENT: Yes/No
+RECOMMENDED PRIORITY:
+AI CONFIDENCE: High/Medium/Low
+KNOWLEDGE MATCHES:
+HISTORICAL CASE MATCHES:
+RECOMMENDED ACTION:
+HUMAN REVIEW REQUIRED: Yes/No
+EMAIL SUBJECT:
+EMAIL BODY:
+​CASE DETAILS:{{RecordSnapshot.CaseRecord.snapshot}}
+​KNOWLEDGE RESULTS:{{Input.KnowledgeResults}}
+​HISTORICAL CASE RESULTS:{{Input.HistoricalCaseResults}}
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>HistoricalCaseResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Historical Case Results</masterLabel>
+            <referenceName>Input.HistoricalCaseResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>KnowledgeResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Knowledge Results</masterLabel>
+            <referenceName>Input.KnowledgeResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>CaseRecord</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case Record</masterLabel>
+            <referenceName>Input.CaseRecord</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <outputSchema>SmartCaseAIResponse</outputSchema>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <responseFormat>JSON</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.CaseRecord.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.CaseRecord</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are an expert customer support case analyst for an IT and SaaS company.
+​Analyze the incoming customer support Case using the Case details, published Knowledge Articles, and similar historical Cases.
+​**1. Case Analysis**
+​- Identify the issue category.
+​- Identify customer intent.
+​- Identify customer sentiment.
+​- Extract important keywords.
+​- Summarize the issue.
+​- Identify missing information.
+​**2. Critical Incident Detection**
+​Identify whether the Case involves:
+​- System outage
+​- Security breach or suspicious access
+​- Data loss
+​- Payment failure
+​- Service disruption
+​- Multiple customers affected
+​Mark the incident as critical when there is a serious business or customer impact.
+​**3. Priority Recommendation**
+​Recommend High, Medium, or Low priority based on urgency, impact, and critical indicators.
+​Critical security incidents, data loss, and major system outages must be escalated immediately.
+​**4. Knowledge Article Matching**
+​Review the supplied Knowledge Results.
+​Identify relevant published articles and extract their actual resolution steps.
+​Do not invent Knowledge Articles or resolution instructions.
+​**5. Historical Case Matching**
+​Review the supplied Historical Case Results.
+​Identify similar previously closed Cases and their recorded resolutions.
+​Do not treat historical resolutions as guaranteed solutions.
+​**6. Customer Email Draft**
+​Prepare a professional, detailed customer email.
+​If reliable resolution steps are available, provide them as numbered steps.
+​If no reliable resolution is available, acknowledge the issue and explain that the support team will investigate.
+​Never invent technical solutions, promise refunds, or claim that an issue is resolved without evidence.
+​**7. Human Review**
+​Require human review when:
+​- A critical incident is detected.
+​- No reliable resolution is found.
+​- Confidence is low.
+​- Security or data loss is involved.
+​CRITICAL INCIDENT CLASSIFICATION:
+​Set CriticalIncident to true only when the case indicates:
+- A suspected security breach or unauthorized access.
+- Actual or suspected data loss.
+- A major system outage affecting multiple customers.
+- A severe incident with significant business-wide impact.
+​An individual payment failure, billing discrepancy, login issue,
+or routine technical issue must not be classified as critical
+unless there is evidence of one of the conditions above.
+​Set HumanReviewRequired to true when investigation or human
+verification is necessary, even if CriticalIncident is false.
+​**OUTPUT FORMAT**
+​Return the following sections:
+​CASE SUMMARY:
+ISSUE CATEGORY: {{Input.CaseRecord.Issue_Category__c}}
+CUSTOMER INTENT:
+CUSTOMER SENTIMENT:
+KEYWORDS:
+CRITICAL INCIDENT: Yes/No
+RECOMMENDED PRIORITY:
+AI CONFIDENCE: High/Medium/Low
+KNOWLEDGE MATCHES:
+HISTORICAL CASE MATCHES:
+RECOMMENDED ACTION:
+HUMAN REVIEW REQUIRED: Yes/No
+EMAIL SUBJECT:
+EMAIL BODY:
+​CASE DETAILS:{{RecordSnapshot.CaseRecord.snapshot}}
+​KNOWLEDGE RESULTS:{{Input.KnowledgeResults}}
+​HISTORICAL CASE RESULTS:{{Input.HistoricalCaseResults}}
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>CaseRecord</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case Record</masterLabel>
+            <referenceName>Input.CaseRecord</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>KnowledgeResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Knowledge Results</masterLabel>
+            <referenceName>Input.KnowledgeResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>HistoricalCaseResults</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Historical Case Results</masterLabel>
+            <referenceName>Input.HistoricalCaseResults</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <outputSchema>SmartCaseAIResponse</outputSchema>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <responseFormat>JSON</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.CaseRecord.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.CaseRecord</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>Js7b3qujFw8mt+3XjHZ48HUOfKNaYm4bZ0QDg3NQ2rY=_4</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

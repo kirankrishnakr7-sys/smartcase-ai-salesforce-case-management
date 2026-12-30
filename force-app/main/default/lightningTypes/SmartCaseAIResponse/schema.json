@@ -1,0 +1,65 @@
+{
+  "title" : "SmartCase AI Response",
+  "lightning:type" : "lightning__objectType",
+  "properties" : {
+    "CaseSummary" : {
+      "title" : "CaseSummary",
+      "description" : "Summary of the customer support case.",
+      "lightning:type" : "lightning__textType"
+    },
+    "IssueCategory" : {
+      "title" : "IssueCategory",
+      "lightning:type" : "lightning__textType"
+    },
+    "CustomerIntent" : {
+      "title" : "CustomerIntent",
+      "lightning:type" : "lightning__textType"
+    },
+    "CustomerSentiment" : {
+      "title" : "CustomerSentiment",
+      "lightning:type" : "lightning__textType"
+    },
+    "Keywords" : {
+      "title" : "Keywords",
+      "lightning:type" : "lightning__textType"
+    },
+    "CriticalIncident" : {
+      "title" : "CriticalIncident",
+      "lightning:type" : "lightning__booleanType"
+    },
+    "RecommendedPriority" : {
+      "title" : "RecommendedPriority",
+      "lightning:type" : "lightning__textType"
+    },
+    "AIConfidence" : {
+      "title" : "AIConfidence",
+      "lightning:type" : "lightning__integerType"
+    },
+    "KnowledgeMatches" : {
+      "title" : "KnowledgeMatches",
+      "lightning:type" : "lightning__textType"
+    },
+    "HistoricalCaseMatches" : {
+      "title" : "HistoricalCaseMatches",
+      "lightning:type" : "lightning__textType"
+    },
+    "RecommendedAction" : {
+      "title" : "RecommendedAction",
+      "lightning:type" : "lightning__textType"
+    },
+    "HumanReviewRequired" : {
+      "title" : "HumanReviewRequired",
+      "lightning:type" : "lightning__booleanType"
+    },
+    "EmailSubject" : {
+      "title" : "EmailSubject",
+      "lightning:type" : "lightning__textType"
+    },
+    "EmailBody" : {
+      "title" : "EmailBody",
+      "lightning:type" : "lightning__textType"
+    }
+  },
+  "required" : [ "CaseSummary" ],
+  "description" : "Structured AI analysis output for SmartCase Case Management"
+}
