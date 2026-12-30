@@ -1,10 +1,5 @@
 public with sharing class SmartCaseReplyResponseParser {
 
-    public class Request {
-        @InvocableVariable(required=true)
-        public String responseJson;
-    }
-
     public class Response {
         @InvocableVariable
         public String replyClassification;
@@ -29,16 +24,16 @@ public with sharing class SmartCaseReplyResponseParser {
     }
 
     @InvocableMethod(label='Parse SmartCase Reply AI Response')
-    public static List<Response> parse(List<Request> requests) {
+    public static List<Response> parse(List<String> responseJson) {
 
         List<Response> results = new List<Response>();
 
-        if (requests == null || requests.isEmpty()) {
+        if (responseJson == null || responseJson.isEmpty()) {
             return results;
         }
 
-        for (Request req : requests) {
-            if (req == null || String.isBlank(req.responseJson)) {
+        for (String jsonResponse : responseJson) {
+            if (String.isBlank(jsonResponse)) {
                 Response emptyResponse = new Response();
                 emptyResponse.issueResolved = false;
                 emptyResponse.humanReviewRequired = true;
@@ -48,7 +43,7 @@ public with sharing class SmartCaseReplyResponseParser {
 
             Map<String, Object> data =
                 (Map<String, Object>) JSON.deserializeUntyped(
-                    req.responseJson
+                    jsonResponse
                 );
 
             Response res = new Response();
